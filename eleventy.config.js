@@ -16,6 +16,14 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/archivo/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
   }
 
+  // Web fonts: Alegreya Sans (stand-in for Angie Sans until an Adobe Fonts kit is set up) and DM Mono.
+  for (const file of ["alegreya-sans-latin-400-normal", "alegreya-sans-latin-400-italic", "alegreya-sans-latin-500-normal", "alegreya-sans-latin-500-italic"]) {
+    eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/alegreya-sans/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
+  }
+  for (const file of ["dm-mono-latin-400-normal", "dm-mono-latin-500-normal"]) {
+    eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/dm-mono/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
+  }
+
   // Print menu (src/print.njk)
   eleventyConfig.addFilter("printSheets", printSheets);
   eleventyConfig.addFilter("allergenLines", (allergens) => allergenLines(allergens));

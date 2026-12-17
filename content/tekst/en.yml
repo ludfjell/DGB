@@ -41,6 +41,18 @@ sections:
 intro:
   text: "Restaurant by the square in Drøbak. We offer table service indoors and outdoors, as well as take away."
 
+hero:
+  title: "Neighbourhood restaurant"
+  emphasis: "in the heart of Drøbak."
+
+today:
+  label: "Today"
+  book: "Book a table"
+
+menuTabs:
+  label: "Menu categories"
+  allergens: "Allergens and the full menu"
+
 menu:
   # intro and greeting are used on the cover of the PDF menu
   intro: "This little house dates from 1735. Our premises are small and our kitchen is very small, so when we have lots of guests you may have to wait a little for your food. The chef and the waiting staff do their very best to make it as quick as possible."
@@ -100,6 +112,10 @@ days:
 review:
   title: "Enjoyed your visit?"
   text: "We'd love a review on TripAdvisor."
+  quote:
+    title: "Supergode burgere"
+    text: "Super gode burgere med mye godt tilbehør. Servert med surdeigsbrød."
+    author: "Hanne K, May 2026"
 
 footer:
   socialLabel: "Social media"

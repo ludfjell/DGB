@@ -41,6 +41,18 @@ sections:
 intro:
   text: "Restaurant ved torget i Drøbak. Vi tilbyr bordservering både inne og ute, i tillegg til take away."
 
+hero:
+  title: "Nabolagsrestaurant"
+  emphasis: "i hjertet av Drøbak."
+
+today:
+  label: "I dag"
+  book: "Bestill bord"
+
+menuTabs:
+  label: "Menykategorier"
+  allergens: "Allergener og hele menyen"
+
 menu:
   # intro og greeting brukes på forsiden av PDF-menyen
   intro: "Dette lille huset er fra 1735. Vi har små lokaler og et veldig lite kjøkken. Det gjør at, når det er veldig mange gjester, kan det bli litt venting på maten. Kokken og servitørene gjør sitt ytterste for at det skal gå så fort som mulig."
@@ -100,6 +112,10 @@ days:
 review:
   title: "Fornøyd med besøket?"
   text: "Skriv gjerne en anmeldelse på TripAdvisor."
+  quote:
+    title: "Supergode burgere"
+    text: "Super gode burgere med mye godt tilbehør. Servert med surdeigsbrød."
+    author: "Hanne K, mai 2026"
 
 footer:
   socialLabel: "Sosiale medier"

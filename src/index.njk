@@ -6,76 +6,155 @@ pagination:
 permalink: "{{ p.permalink }}"
 layout: base.njk
 ---
+{% from "macros.njk" import menuItems %}
 {% set t = p.t %}
-<div class="intro">
-  <p class="intro-text">{{ t.intro.text }}</p>
-  {{ p.images.hero | safe }}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <h1 id="hero-title" class="hero-title">{{ t.hero.title }} <em>{{ t.hero.emphasis }}</em></h1>
+    <p class="hero-intro mono">{{ t.intro.text }}</p>
+  </div>
+  <div class="hero-photo">{{ p.images.hero | safe }}</div>
+</section>
+
+{% if p.hours.today %}
+<div class="today">
+  <div class="wrap today-row">
+    <p><span class="mono label">{{ t.today.label }}</span> <span class="today-hours">{{ p.hours.today.text }}</span></p>
+    <p><span class="mono label">{{ t.today.book }}</span> <a href="{{ p.contact.phoneHref }}">{{ p.contact.phoneDisplay }}</a></p>
+    <p class="today-address"><span class="mono label">{{ t.contact.addressLabel }}</span> <a href="{{ p.contact.mapUrl }}">{{ p.contact.addressLine }}</a></p>
+  </div>
 </div>
+{% endif %}
 
-<section id="{{ t.sections.menu.slug }}" data-section="menu" aria-labelledby="menu-title">
-  <h2 id="menu-title">{{ t.sections.menu.title }}</h2>
-  <p>{{ t.menu.teaser }}</p>
-  <p><a class="button" href="{{ p.menuPageHref }}">{{ t.menu.teaserLink }}</a></p>
-</section>
+<section id="{{ t.sections.menu.slug }}" class="menu" data-section="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="menu-title" class="section-title">{{ t.sections.menu.title }}</h2>
+      <p class="section-links mono">
+        <a href="{{ p.menuPageHref }}">{{ t.menuTabs.allergens }}</a>
+        <a href="{{ p.pdf.href }}" type="application/pdf">{{ t.menuPage.pdfButton }}</a>
+      </p>
+    </div>
 
-<section id="{{ t.sections.history.slug }}" data-section="history" aria-labelledby="history-title">
-  <h2 id="history-title">{{ t.sections.history.title }}</h2>
-  <p><strong>{{ t.history.lead }}</strong></p>
-  <p>{{ t.history.text }}</p>
-  <div class="gallery">
-    {{ p.images.map | safe }}
-    {{ p.images.interior1 | safe }}
-    {{ p.images.interior2 | safe }}
+    <div class="tabs" role="tablist" aria-label="{{ t.menuTabs.label }}" hidden>
+      {% for section in p.menu.web %}
+      <button type="button" role="tab" id="tab-{{ section.id }}" aria-controls="panel-{{ section.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ section.title }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="menu-body">
+      <div class="menu-viewport">
+        <div class="menu-track">
+          {% for section in p.menu.web %}
+          <div class="menu-panel" id="panel-{{ section.id }}" role="tabpanel" aria-labelledby="tab-{{ section.id }}">
+            <h3 class="menu-panel-title">{{ section.title }}</h3>
+            {% if section.note %}<p class="menu-panel-note mono">{{ section.note }}</p>{% endif %}
+            {{ menuItems(section, t) }}
+            {% for sub in section.sections %}
+            <h4 class="menu-sub-title">{{ sub.title }}</h4>
+            {{ menuItems(sub, t) }}
+            {% endfor %}
+            {% if section.footnote %}<p class="menu-panel-note mono">{{ section.footnote }}</p>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="menu-photos" aria-hidden="true">
+        {% for section in p.menu.web %}
+        {% set key = webLayout.menuImages[section.id] %}
+        {% if key %}<figure class="menu-photo{{ ' is-active' if loop.first }}" data-for="{{ section.id }}">{{ p.images[key] | safe }}</figure>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="{{ t.sections.takeaway.slug }}" data-section="takeaway" aria-labelledby="takeaway-title">
-  <h2 id="takeaway-title">{{ t.sections.takeaway.title }}</h2>
-  <p>{{ t.takeaway.text }}</p>
-  <p>{{ t.takeaway.phoneLabel }} <a href="{{ p.contact.phoneHref }}">{{ p.contact.phoneDisplay }}</a></p>
-  <div class="gallery">
-    {{ p.images.food1 | safe }}
-    {{ p.images.food2 | safe }}
-    {{ p.images.food3 | safe }}
+<section id="{{ t.sections.history.slug }}" class="history" data-section="history" aria-labelledby="history-title">
+  <div class="wrap">
+    <h2 id="history-title" class="kicker mono">{{ t.sections.history.title }}</h2>
+    <p class="statement">{{ t.history.lead }}</p>
+    <div class="history-grid">
+      <img class="drawing drawing-pipe" src="{{ p.drawings.pipe }}" alt="" width="712" height="1016" loading="lazy">
+      <p class="history-text">{{ t.history.text }}</p>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" aria-label="{{ t.sections.history.title }}">
+    <figure>{{ p.images.interior1 | safe }}</figure>
+    <figure>{{ p.images.map | safe }}</figure>
+    <figure>{{ p.images.interior2 | safe }}</figure>
   </div>
 </section>
 
-<section id="{{ t.sections.faq.slug }}" data-section="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">{{ t.sections.faq.title }}</h2>
-  {% for entry in t.faq %}
-  <h3>{{ entry.question }}</h3>
-  <p>{{ entry.answer }}</p>
-  {% endfor %}
+<section id="{{ t.sections.takeaway.slug }}" class="takeaway" data-section="takeaway" aria-labelledby="takeaway-title">
+  <div class="wrap takeaway-grid">
+    <div>
+      <h2 id="takeaway-title" class="section-title">{{ t.sections.takeaway.title }}</h2>
+      <p class="takeaway-text">{{ t.takeaway.text }}</p>
+      <p class="big-phone"><span class="mono label">{{ t.takeaway.phoneLabel }}</span> <a href="{{ p.contact.phoneHref }}">{{ p.contact.phoneDisplay }}</a></p>
+    </div>
+    <figure class="takeaway-photo">{{ p.images.food1 | safe }}</figure>
+  </div>
 </section>
 
-<section id="{{ t.sections.contact.slug }}" data-section="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">{{ t.sections.contact.title }}</h2>
-  <address>
-    <p><span class="label">{{ t.contact.addressLabel }}</span><br>{{ p.contact.street }}<br>{{ p.contact.postalLine }}<br><a href="{{ p.contact.mapUrl }}">{{ t.contact.mapLink }}</a></p>
-    <p><span class="label">{{ t.contact.phoneLabel }}</span><br><a href="{{ p.contact.phoneHref }}">{{ p.contact.phoneDisplay }}</a></p>
-    <p><span class="label">{{ t.contact.emailLabel }}</span><br><a href="{{ p.contact.emailHref }}">{{ p.contact.email }}</a></p>
-  </address>
+{% if t.review.quote %}
+<section class="review-quote" aria-label="{{ t.social.tripadvisor }}">
+  <div class="wrap review-grid">
+    <figure class="quote-card">
+      <blockquote{% if p.reviewQuoteUrl %} cite="{{ p.reviewQuoteUrl }}"{% endif %} lang="nb">
+        <p class="quote-title">{{ t.review.quote.title }}</p>
+        <p>{{ t.review.quote.text }}</p>
+      </blockquote>
+      <figcaption class="mono">{% if p.reviewQuoteUrl %}<a href="{{ p.reviewQuoteUrl }}">{{ t.review.quote.author }}</a>{% else %}{{ t.review.quote.author }}{% endif %}</figcaption>
+    </figure>
+    <img class="drawing drawing-glasses" src="{{ p.drawings.glasses }}" alt="" width="824" height="1132" loading="lazy">
+  </div>
+</section>
+{% endif %}
 
-  <h3>{{ t.contact.hoursTitle }}</h3>
-  <table class="hours">
-    <tbody>
-      {% for row in p.hours.weekly %}
-      <tr><th scope="row">{{ row.label }}</th><td>{{ row.text }}</td></tr>
+<section id="{{ t.sections.faq.slug }}" class="faq" data-section="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title" class="section-title">{{ t.sections.faq.title }}</h2>
+    <div class="faq-list">
+      {% for entry in p.faq %}
+      <details>
+        <summary>{{ entry.question }}</summary>
+        <p>{{ entry.answer }}</p>
+      </details>
       {% endfor %}
-    </tbody>
-  </table>
+    </div>
+  </div>
+</section>
 
-  {% if p.hours.exceptions.length %}
-  <h3>{{ t.contact.exceptionsTitle }}</h3>
-  <table class="hours">
-    <tbody>
-      {% for row in p.hours.exceptions %}
-      <tr>
-        <th scope="row"><time datetime="{{ row.from }}">{{ row.label }}</time></th>
-        <td>{{ row.text }}{% if row.note %}<br><span class="hours-note">{{ row.note }}</span>{% endif %}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% endif %}
+<section id="{{ t.sections.contact.slug }}" class="contact" data-section="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-logo">{% include "logo.svg" %}</div>
+    <div>
+      <h2 id="contact-title" class="kicker mono">{{ t.contact.hoursTitle }}</h2>
+      <table class="hours">
+        <tbody>
+          {% for row in p.hours.weekly %}
+          <tr{% if row.today %} class="is-today"{% endif %}><th scope="row">{{ row.label }}</th><td>{{ row.text }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if p.hours.exceptions.length %}
+      <h3 class="kicker mono">{{ t.contact.exceptionsTitle }}</h3>
+      <table class="hours">
+        <tbody>
+          {% for row in p.hours.exceptions %}
+          <tr>
+            <th scope="row"><time datetime="{{ row.from }}">{{ row.label }}</time></th>
+            <td>{{ row.text }}{% if row.note %}<br><span class="hours-note">{{ row.note }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+    <address>
+      <p class="kicker mono">{{ t.sections.contact.title }}</p>
+      <p>{{ p.contact.street }}<br>{{ p.contact.postalLine }}<br><a href="{{ p.contact.mapUrl }}">{{ t.contact.mapLink }}</a></p>
+      <p><a href="{{ p.contact.phoneHref }}">{{ p.contact.phoneDisplay }}</a><br><a href="{{ p.contact.emailHref }}">{{ p.contact.email }}</a></p>
+    </address>
+  </div>
 </section>

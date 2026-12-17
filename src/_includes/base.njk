@@ -42,28 +42,29 @@
   <a class="skip-link" href="#main">{{ t.nav.skipLink }}</a>
 
   <header class="site-header">
-    {% if p.kind == "home" %}
-    <h1 class="site-name">{{ site.name }}</h1>
-    {% else %}
-    <p class="site-name"><a href="{{ p.homeHref }}">{{ site.name }}</a></p>
-    {% endif %}
+    <div class="topbar wrap">
+      <p class="topbar-place mono">{{ p.contact.addressLine }}</p>
+      <nav class="lang-switch mono" aria-label="{{ t.nav.languageLabel }}">
+        <ul>
+          {% for link in p.languageLinks %}
+          <li>
+            {% if link.current %}
+            <span lang="{{ link.htmlLang }}" aria-current="page">{{ link.name }}</span>
+            {% else %}
+            <a href="{{ link.href }}" hreflang="{{ link.htmlLang }}" lang="{{ link.htmlLang }}"{% if link.sections %} data-sections="{{ link.sections }}"{% endif %}>{{ link.name }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+    <div class="brand">
+      <a class="brand-link" href="{{ p.homeHref }}"{% if p.kind == "home" %} aria-current="page"{% endif %}>{% include "logo.svg" %}<span class="visually-hidden">{{ site.name }}</span></a>
+    </div>
     <nav class="site-nav" aria-label="{{ t.nav.label }}">
       <ul>
         {% for item in p.nav %}
         <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-    <nav class="lang-switch" aria-label="{{ t.nav.languageLabel }}">
-      <ul>
-        {% for link in p.languageLinks %}
-        <li>
-          {% if link.current %}
-          <span lang="{{ link.htmlLang }}" aria-current="page">{{ link.name }}</span>
-          {% else %}
-          <a href="{{ link.href }}" hreflang="{{ link.htmlLang }}" lang="{{ link.htmlLang }}"{% if link.sections %} data-sections="{{ link.sections }}"{% endif %}>{{ link.name }}</a>
-          {% endif %}
-        </li>
         {% endfor %}
       </ul>
     </nav>
@@ -74,16 +75,19 @@
   </main>
 
   <footer class="site-footer">
-    <nav aria-label="{{ t.footer.socialLabel }}">
-      <ul>
-        {% for link in p.social %}
-        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-    {% if p.reviewUrl %}
-    <p class="review"><strong>{{ t.review.title }}</strong> <a href="{{ p.reviewUrl }}">{{ t.review.text }}</a></p>
-    {% endif %}
+    <div class="wrap footer-row">
+      <nav aria-label="{{ t.footer.socialLabel }}">
+        <ul>
+          {% for link in p.social %}
+          <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% if p.reviewUrl %}
+      <p class="review"><span>{{ t.review.title }}</span> <a href="{{ p.reviewUrl }}">{{ t.review.text }}</a></p>
+      {% endif %}
+    </div>
   </footer>
+  <script src="{{ site.assets.menuJs }}" defer></script>
 </body>
 </html>

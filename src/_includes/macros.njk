@@ -1,3 +1,19 @@
+{# The dishes of one menu section, used by the tabbed menu on the front page. #}
+{% macro menuItems(section, t) %}
+{% if section.items.length %}
+<ul class="dishes">
+  {% for item in section.items %}
+  <li class="dish">
+    <p class="dish-name">{{ item.name }}{% if item.note %} <span class="dish-note">{{ item.note }}</span>{% endif %}</p>
+    <p class="dish-price mono">{% for price in item.prices %}<span>{% if price.label %}{{ price.label }} {% endif %}<data value="{{ price.amount }}">{{ price.text }}</data></span>{% endfor %}</p>
+    {% if item.description %}<p class="dish-desc">{{ item.description }}</p>{% endif %}
+    {% if item.allergens.length %}<p class="dish-allergens mono"><span class="visually-hidden">{{ t.menu.allergensLabel }}: </span>{% for allergen in item.allergens %}<abbr title="{{ allergen.name }}">{{ allergen.code }}</abbr>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
 {# One menu section with its items and (in the print menu) its subsections. Used by the web page and the print page. #}
 {% macro menuSection(section, level, t) %}
 <section class="menu-section" aria-labelledby="menu-{{ section.id }}">

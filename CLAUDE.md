@@ -30,7 +30,8 @@ Missing translations fall back to English, then Norwegian, and are listed as war
 - `src/` – `base.njk` layout, `macros.njk` (menu section, allergen legend), `index.njk` (front page per language), `meny.njk` (menu page per language, at the menu section's slug: /meny/, /en/menu/), `print.njk` (print menu → PDF), `redirect.njk`, `sitemap.njk`, `robots.njk`, `llms.njk`, `assets/` (CSS, the language-switch script)
 - `scripts/validate.js`, `scripts/pdf.js` (Puppeteer; serves `_site` under the path prefix and prints `/print/<lang>/` to `/pdf/<pdfFilename>.pdf`; stops if a sheet's content does not fit on A4)
 - `src/_data/printLayout.js` – which menu sections go on which A4 sheet of the PDF (design only); `lib/print.js` turns it into sheets. Sections not placed there land on an extra sheet.
-- Fonts: Fraunces (headings) and Archivo (text), self-hosted from `@fontsource` via `src/assets/fonts.css`.
+- Fonts: website – Alegreya Sans (stand-in for Angie Sans from Adobe Fonts) and DM Mono; print menu – Fraunces and Archivo. All self-hosted from `@fontsource` via `src/assets/fonts.css`.
+- `src/_data/webLayout.js` – front-page design choices (which photo goes with which menu section). `src/assets/menu.js` – the tabbed menu that slides sideways. `src/assets/img/` – the drawings (SVG, traced from the Figma sketches).
 - `site.config.js` – `siteUrl` (the single setting for domain + path prefix), time zone, exception window, old-URL redirects
 - `.github/workflows/deploy.yml` – push to main, nightly cron, manual: install → validate → build → PDFs → deploy
 
