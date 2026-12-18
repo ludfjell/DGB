@@ -125,4 +125,36 @@
       }),
     );
   });
+
+  // ---------------------------------------------------------------- reviews on the front page
+  // Starts on a random review and moves on every 9 seconds; stops while hovered or focused,
+  // when the tab is hidden, and for reduced motion. The button always moves to the next one.
+  $$("[data-rotate]").forEach((box) => {
+    const cards = $$(".quote-card", box);
+    const next = $(".quote-next", box);
+    if (cards.length < 2) return;
+    let index = Math.floor(Math.random() * cards.length);
+    let hover = false;
+    let focus = false;
+    const show = (i) => {
+      index = (i + cards.length) % cards.length;
+      cards.forEach((card, k) => card.classList.toggle("is-current", k === index));
+    };
+    cards.forEach((card) => (card.hidden = false));
+    box.classList.add("rotating");
+    show(index);
+    next.hidden = false;
+    next.addEventListener("click", () => {
+      box.setAttribute("aria-live", "polite");
+      show(index + 1);
+    });
+    box.addEventListener("mouseenter", () => (hover = true));
+    box.addEventListener("mouseleave", () => (hover = false));
+    box.addEventListener("focusin", () => (focus = true));
+    box.addEventListener("focusout", (event) => (focus = box.contains(event.relatedTarget)));
+    setInterval(() => {
+      if (hover || focus || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      show(index + 1);
+    }, 9000);
+  });
 })();

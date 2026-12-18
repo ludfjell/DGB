@@ -94,7 +94,3 @@ images:
   food3: "media/mat-tre-retter.jpg"
   logo: "media/logo-svart.png"
   tripadvisor: "media/tripadvisor.png" # PDF-forsiden
-
-# Anmeldelsen som vises på forsiden (teksten ligger i tekstfilene under review.quote).
-reviewQuoteUrl: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1058824243-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
-

@@ -137,10 +137,29 @@ days:
 review:
   title: "Fornøyd med besøket?"
   text: "Skriv gjerne en anmeldelse på TripAdvisor."
-  quote:
-    title: "Supergode burgere"
-    text: "Super gode burgere med mye godt tilbehør. Servert med surdeigsbrød."
-    author: "Hanne K, mai 2026"
+  next: "Neste anmeldelse"
+  # Anmeldelsene på forsiden roterer. Siteres ordrett på norsk; bare måneden i author oversettes.
+  quotes:
+    - title: "Supergode burgere"
+      text: "Super gode burgere med mye godt tilbehør. Servert med surdeigsbrød."
+      author: "Hanne K, mai 2026"
+      url: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1058824243-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
+    - title: "Knallgod mat i rause porsjoner."
+      text: "Spiste lunsj her. Fantastisk velsmakende og rikelige porsjoner. Knallbra, effektiv og hyggelig servering og vertskap. Anbefales på det sterkeste."
+      author: "skule s, april 2026"
+      url: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1057634019-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
+    - title: "Kjempekoselig sted med nydelig mat og god atmosfære"
+      text: "Veldig koselig sted, både inne og utendørs. Oppmerksomt personale. Mye godt på menyen. Perfekt lunsjsted."
+      author: "Marianne K, april 2026"
+      url: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1057568635-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
+    - title: "Nydelig Fiskesuppe"
+      text: "Fiskesuppe, Eksellent. Flott service."
+      author: "Relax58382702568, mars 2026"
+      url: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1054641887-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
+    - title: "Nydelig mat og atmosfære. Kan virkelig anbefales."
+      text: "Når en bergenser skryter av fiskesuppen, og sier at den er den beste han har smakt, sier det alt. Nydelig mat, og hyggelig betjening. Her kommer vi tilbake."
+      author: "Anne, august 2025"
+      url: "https://no.tripadvisor.com/ShowUserReviews-g1227951-d3387848-r1024022701-Dgb_Mat_Vinstue-Drobak_Frogn_Municipality_Akershus_Eastern_Norway.html"
 
 footer:
   socialLabel: "Sosiale medier"

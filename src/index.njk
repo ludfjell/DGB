@@ -44,15 +44,22 @@ layout: base.njk
   {{ menuPanels(tabs, t, p, webLayout, false) }}
 </section>
 
-{% if t.review.quote %}
+{% if t.review.quotes and t.review.quotes.length %}
 <section class="review-quote" aria-label="{{ t.social.tripadvisor }}">
-  <figure class="quote-card">
-    <blockquote{% if p.reviewQuoteUrl %} cite="{{ p.reviewQuoteUrl }}"{% endif %} lang="nb">
-      <p class="quote-title">{{ t.review.quote.title }}</p>
-      <p>{{ t.review.quote.text }}</p>
-    </blockquote>
-    <figcaption class="mono">{% if p.reviewQuoteUrl %}<a href="{{ p.reviewQuoteUrl }}">{{ t.review.quote.author }} · {{ t.social.tripadvisor }} {{ arrow("ne") }}</a>{% else %}{{ t.review.quote.author }}{% endif %}</figcaption>
-  </figure>
+  <div class="quotes" data-rotate>
+    {% for quote in t.review.quotes %}
+    <figure class="quote-card"{% if not loop.first %} hidden{% endif %}>
+      <blockquote{% if quote.url %} cite="{{ quote.url }}"{% endif %} lang="nb">
+        <p class="quote-title">{{ quote.title }}</p>
+        <p>{{ quote.text }}</p>
+      </blockquote>
+      <figcaption class="mono">{% if quote.url %}<a href="{{ quote.url }}">{{ quote.author }} · {{ t.social.tripadvisor }} {{ arrow("ne") }}</a>{% else %}{{ quote.author }}{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+    {% if t.review.quotes.length > 1 %}
+    <button type="button" class="quote-next mono" hidden>{{ t.review.next }} {{ arrow("right") }}</button>
+    {% endif %}
+  </div>
   {{ sketch(webLayout.reviewDrawing, "drawing-review", "review-sketch", webLayout.drawings, p.drawingsBase) }}
 </section>
 {% endif %}
