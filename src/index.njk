@@ -51,7 +51,7 @@ layout: base.njk
     <figure class="quote-card"{% if not loop.first %} hidden{% endif %}>
       <blockquote{% if quote.url %} cite="{{ quote.url }}"{% endif %}>
         <p class="quote-title">{{ quote.title }}</p>
-        <p>{{ quote.text }}</p>
+        <p>{{ quote.text | escape | replace("(...)", '<span class="elide">…</span>') | safe }}</p>
       </blockquote>
       <figcaption class="mono">{% if quote.url %}<a href="{{ quote.url }}">{{ quote.author }}{% if quote.original and quote.original != p.htmlLang %} ({{ t.review.translated }}){% endif %} · {{ t.social.tripadvisor }} {{ arrow("ne") }}</a>{% else %}{{ quote.author }}{% endif %}</figcaption>
     </figure>

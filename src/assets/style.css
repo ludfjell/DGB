@@ -496,7 +496,7 @@ main{outline:none}
 /* The TripAdvisor review */
 .review-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1720px;margin:auto;padding:calc(var(--section-space)*.55) 9vw}
 .quotes{display:grid;justify-items:start;max-width:min(100%,46rem)}
-.quote-card{grid-area:1/1;transition:opacity .6s ease,visibility .6s}
+.quote-card{grid-area:1/1;align-self:center;transition:opacity .6s ease,visibility .6s}
 .quotes.rotating .quote-card:not(.is-current){opacity:0;visibility:hidden}
 .quote-next{grid-row:2;margin-top:1.6em;display:inline-flex;align-items:center;gap:.7em;padding:0;border:0;background:none;color:inherit;font-size:.82em;cursor:pointer}
 .quote-next .arrow{width:1.6em;transition:transform .2s}
@@ -507,6 +507,8 @@ main{outline:none}
 .quote-title::before{content:open-quote}
 .quote-title::after{content:close-quote}
 .quote-card blockquote p+p{font:435 clamp(26px,2.4vw,44px)/1.22 var(--serif);letter-spacing:-.022em;margin-top:.6em;text-wrap:pretty}
+/* (...) in a review: a small, quiet ellipsis */
+.quote-card .elide{font-size:.7em;letter-spacing:.14em;opacity:.4;vertical-align:.2em;margin-inline:.05em}
 .quote-card figcaption{margin-top:1.6em;text-wrap:balance}
 .quote-card figcaption a{color:var(--active);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .quote-card figcaption a:hover{text-decoration-thickness:2px}
