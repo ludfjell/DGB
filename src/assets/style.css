@@ -494,16 +494,16 @@ main{outline:none}
 @media(max-width:820px){.legend{grid-column:auto}}
 
 /* The TripAdvisor review */
-.review-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1720px;margin:auto;padding:var(--section-space) 9vw}
-.quotes{display:grid;justify-items:start;max-width:30ch}
+.review-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1720px;margin:auto;padding:calc(var(--section-space)*.55) 9vw}
+.quotes{display:grid;justify-items:start;max-width:min(100%,46rem)}
 .quote-card{grid-area:1/1;transition:opacity .6s ease,visibility .6s}
 .quotes.rotating .quote-card:not(.is-current){opacity:0;visibility:hidden}
-.quote-next{grid-row:2;margin-top:2.2em;display:inline-flex;align-items:center;gap:.7em;padding:0;border:0;background:none;color:inherit;font-size:.82em;cursor:pointer}
+.quote-next{grid-row:2;margin-top:1.6em;display:inline-flex;align-items:center;gap:.7em;padding:0;border:0;background:none;color:inherit;font-size:.82em;cursor:pointer}
 .quote-next .arrow{width:1.6em;transition:transform .2s}
 .quote-next:hover .arrow{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.quote-card{transition:none}}
 .quote-card blockquote{margin:0;quotes:"«" "»" "‹" "›"}
-.quote-title{font:575 clamp(34px,3.6vw,72px)/1.02 var(--bold);letter-spacing:-.03em;color:var(--active)}
+.quote-title{font:575 clamp(34px,3.6vw,72px)/1.02 var(--bold);letter-spacing:-.03em;color:var(--active);text-wrap:balance}
 .quote-title::before{content:open-quote}
 .quote-title::after{content:close-quote}
 .quote-card blockquote p+p{font:435 clamp(26px,2.4vw,44px)/1.22 var(--serif);letter-spacing:-.022em;margin-top:.6em;text-wrap:pretty}

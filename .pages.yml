@@ -318,7 +318,8 @@ content:
           - { name: title, label: "Overskrift i bunnen", type: string }
           - { name: text, label: "Lenketekst i bunnen", type: string }
           - { name: next, label: "Knapp: neste anmeldelse", type: string }
-          - { name: quotes, label: "Anmeldelser på forsiden (roterer)", type: object, list: true, fields: [{ name: title, label: "Tittel", type: string }, { name: text, label: "Tekst", type: text }, { name: author, label: "Navn og dato", type: string }, { name: url, label: "Lenke til anmeldelsen", type: string }] }
+          - { name: translated, label: "Merknad: oversatt", type: string }
+          - { name: quotes, label: "Anmeldelser på forsiden (roterer)", type: object, list: true, fields: [{ name: title, label: "Tittel", type: string }, { name: text, label: "Tekst", type: text }, { name: author, label: "Navn og dato", type: string }, { name: original, label: "Originalspråk (nb, en, fr …)", type: string }, { name: url, label: "Lenke til anmeldelsen", type: string }] }
       - name: footer
         label: "Bunntekst"
         type: object
