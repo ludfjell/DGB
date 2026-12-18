@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-{% for entry in site.pages.concat(site.menuPages) %}
+{% for entry in site.pages.concat(site.menuPages, site.historyPages) %}
   <url>
     <loc>{{ entry.url }}</loc>
 {% for alternate in entry.alternates %}

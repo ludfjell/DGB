@@ -1,3 +1,4 @@
+{% from "macros.njk" import arrow, stroke %}
 {% set t = p.t %}
 <!doctype html>
 <html lang="{{ p.htmlLang }}">
@@ -13,6 +14,7 @@
   {% for alternate in p.alternates %}
   <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ alternate.url }}">
   {% endfor %}
+  <meta name="theme-color" content="#faf6eb">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ p.meta.title }}">
@@ -30,21 +32,67 @@
   {% if site.googleSiteVerification %}
   <meta name="google-site-verification" content="{{ site.googleSiteVerification }}">
   {% endif %}
-  <link rel="icon" type="image/png" href="{{ site.assets.favicon }}">
+  <link rel="icon" href="{{ site.assets.favicon }}" sizes="any">
+  <link rel="icon" href="{{ site.assets.faviconSvg }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ site.assets.appleTouchIcon }}">
+  <link rel="manifest" href="{{ site.assets.manifest }}">
   <link rel="stylesheet" href="{{ site.assets.fontsCss }}">
   <link rel="stylesheet" href="{{ site.assets.css }}">
   <script src="{{ site.assets.js }}" defer></script>
+  <script src="{{ site.assets.siteJs }}" defer></script>
+  {% if p.jsonld %}
   <script type="application/ld+json">
 {{ p.jsonld | safe }}
   </script>
+  {% endif %}
+  <script type="application/json" id="hours-data">{{ p.hours.script | safe }}</script>
 </head>
-<body>
+<body class="paper">
+  <svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="medium"><feComponentTransfer><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
+      <filter id="pencil" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0    -0.68 -0.42 0 0.76 0.82"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
   <a class="skip-link" href="#main">{{ t.nav.skipLink }}</a>
 
-  <header class="site-header">
-    <div class="topbar wrap">
-      <p class="topbar-place mono">{{ p.contact.addressLine }}</p>
-      <nav class="lang-switch mono" aria-label="{{ t.nav.languageLabel }}">
+  <header>
+    <nav class="town-head" aria-label="{{ t.nav.label }}">
+      <div class="side">
+        {% for item in p.nav %}
+        <a class="navitem" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}><span>{{ item.label }}{{ stroke() }}</span></a>
+        {% endfor %}
+        <i class="dash"></i>
+      </div>
+      <a href="{{ p.homeHref }}" class="logo" aria-label="{{ t.nav.home }}"{% if p.kind == "home" %} aria-current="page"{% endif %}>{% include "logo.svg" %}</a>
+      <div class="side">
+        <i class="dash"></i>
+        <button type="button" class="navitem desktop" data-action="hours"><span>{{ t.nav.hours }}{{ stroke() }}</span></button>
+        <a class="navitem book" href="{{ p.contact.phoneHref }}" data-action="book" aria-haspopup="dialog"><span><svg class="booking-oval" aria-hidden="true" viewBox="0 0 190 68" preserveAspectRatio="none"><path fill="currentColor" d="M5 37C6 17 52 6 101 6S183 19 185 33C187 49 146 62 96 62S5 55 5 37Z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65" d="M169 15C133-3 42-1 10 23C-15 42 24 66 88 66S190 51 189 32C188 13 137 4 104 4"/></svg>{{ t.nav.book }}</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+{{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row">
+      <nav aria-label="{{ t.footer.socialLabel }}">
+        <ul>
+          {% for link in p.social %}
+          <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% if p.reviewUrl %}
+      <p class="review"><span>{{ t.review.title }}</span> <a href="{{ p.reviewUrl }}">{{ t.review.text }}</a></p>
+      {% endif %}
+      <nav class="lang-switch" aria-label="{{ t.nav.languageLabel }}">
         <ul>
           {% for link in p.languageLinks %}
           <li>
@@ -58,36 +106,52 @@
         </ul>
       </nav>
     </div>
-    <div class="brand">
-      <a class="brand-link" href="{{ p.homeHref }}"{% if p.kind == "home" %} aria-current="page"{% endif %}>{% include "logo.svg" %}<span class="visually-hidden">{{ site.name }}</span></a>
-    </div>
-    <nav class="site-nav" aria-label="{{ t.nav.label }}">
-      <ul>
-        {% for item in p.nav %}
-        <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-{{ content | safe }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <nav aria-label="{{ t.footer.socialLabel }}">
-        <ul>
-          {% for link in p.social %}
-          <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-      {% if p.reviewUrl %}
-      <p class="review"><span>{{ t.review.title }}</span> <a href="{{ p.reviewUrl }}">{{ t.review.text }}</a></p>
-      {% endif %}
-    </div>
   </footer>
-  <script src="{{ site.assets.menuJs }}" defer></script>
+
+  <dialog id="overlay" aria-labelledby="panel-title">
+    <button type="button" class="close" data-action="close" aria-label="{{ t.dialog.close }}" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <div class="inside">
+      <div id="book" hidden>
+        {% include "place-card.njk" %}
+        <h2>{{ t.booking.title }} <em>{{ t.booking.emphasis }}</em></h2>
+        <p>{{ t.booking.text }}</p>
+        <a class="hotline" href="{{ p.contact.phoneHref }}" aria-label="{{ t.booking.call }} {{ p.contact.phoneLocal }}">{{ p.contact.phoneLocal }}{{ stroke() }}</a>
+        <div class="booking-info">
+          <button type="button" data-action="hours" aria-label="{{ t.today.seeHours }}"><span class="today">{{ p.hours.today.text }}</span>{{ arrow("right") }}</button>
+          <a href="{{ p.contact.mapUrl }}" target="_blank" rel="noopener noreferrer">{{ p.contact.streetTown }}{{ arrow("ne") }}</a>
+        </div>
+        <p class="takeaway"><em>{{ t.booking.takeawayLead }}</em> {{ t.booking.takeawayText }}</p>
+      </div>
+      <div id="hours" hidden>
+        <h2>{{ t.hours.title }}</h2>
+        <p class="today">{{ p.hours.today.text if p.hours.today.known else t.today.varies }}</p>
+        <a class="hotline" href="{{ p.contact.phoneHref }}">{{ p.contact.phoneLocal }}</a>
+        <table class="week"{% if not p.hours.today.regular %} hidden{% endif %}>
+          <caption>{{ t.hours.weekCaption }}</caption>
+          <tbody>
+            {% for row in p.hours.daily %}
+            <tr data-day="{{ row.day }}"{% if row.today %} class="is-today"{% endif %}><th scope="row">{{ row.label }}</th><td>{{ row.text }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if p.hours.exceptions.length %}
+        <table>
+          <caption>{{ t.hours.exceptionsTitle }}</caption>
+          <tbody>
+            {% for row in p.hours.exceptions %}
+            <tr><th scope="row"><time datetime="{{ row.from }}">{{ row.label }}</time>{% if row.note %}<br><span class="hours-note">{{ row.note }}</span>{% endif %}</th><td>{{ row.text }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+        <div class="panel-foot"><a href="{{ p.contact.mapUrl }}" target="_blank" rel="noopener noreferrer">{{ p.contact.streetTown }}{{ arrow("ne") }}</a></div>
+      </div>
+      <div id="gallery" hidden>
+        <h2 class="sr-only">{{ t.photos.label }}</h2>
+        <figure><img alt=""></figure>
+        <div class="pager"><span aria-live="polite"></span></div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

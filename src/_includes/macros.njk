@@ -1,64 +1,80 @@
-{# The dishes of one menu section, used by the tabbed menu on the front page. #}
-{% macro menuItems(section, t) %}
+{# Small drawn details #}
+{% macro arrow(direction) %}<svg viewBox="0 0 32 24" aria-hidden="true" class="arrow {{ direction }}"><path d="M2 12h27M19 2l10 10-10 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+
+{% macro stroke() %}<svg class="stroke" aria-hidden="true" viewBox="0 0 160 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round"><path pathLength="1" stroke-width="4" d="M3 12 Q32 6 68 5 T135 4 Q147 4 156 6"/><path pathLength="1" stroke-width="2.5" d="M155 6 Q92 5 43 12"/></svg>{% endmacro %}
+
+{% macro ring() %}<svg class="ring" viewBox="0 0 182 62" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" d="M155 10C121 -1 43 1 13 18C-17 35 18 56 62 58C97 60 166 55 178 33C190 10 106 2 61 7C43 9 26 14 19 18" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round"/></svg>{% endmacro %}
+
+{# A family drawing, coloured with the accent: the paper is made transparent by the #pencil filter in base.njk. #}
+{% macro sketch(key, id, cls, drawings, base) %}
+{% set d = drawings[key] %}
+<span class="sketch {{ cls }}"><svg aria-hidden="true" class="ink face" viewBox="{{ d.box }}" preserveAspectRatio="none"><mask id="{{ id }}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="{{ d.size[0] }}" height="{{ d.size[1] }}" style="mask-type:alpha"><image href="{{ base }}{{ key }}.webp" x="0" y="0" width="{{ d.size[0] }}" height="{{ d.size[1] }}" filter="url(#pencil)"/></mask><rect width="{{ d.size[0] }}" height="{{ d.size[1] }}" fill="currentColor" mask="url(#{{ id }})"/></svg></span>
+{% endmacro %}
+
+{# The dishes of one menu section. #}
+{% macro dishes(section, t, showAllergens) %}
 {% if section.items.length %}
 <ul class="dishes">
   {% for item in section.items %}
-  <li class="dish">
-    <p class="dish-name">{{ item.name }}{% if item.note %} <span class="dish-note">{{ item.note }}</span>{% endif %}</p>
-    <p class="dish-price mono">{% for price in item.prices %}<span>{% if price.label %}{{ price.label }} {% endif %}<data value="{{ price.amount }}">{{ price.text }}</data></span>{% endfor %}</p>
-    {% if item.description %}<p class="dish-desc">{{ item.description }}</p>{% endif %}
-    {% if item.allergens.length %}<p class="dish-allergens mono"><span class="visually-hidden">{{ t.menu.allergensLabel }}: </span>{% for allergen in item.allergens %}<abbr title="{{ allergen.name }}">{{ allergen.code }}</abbr>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
+  <li>
+    <div class="dish"><span>{{ item.name }}{% if item.note %} <small>({{ item.note }})</small>{% endif %}</span><span class="price">{% for price in item.prices %}{% if price.label %}{{ price.label }} · {% endif %}<data value="{{ price.amount }}">{{ price.text }}</data>{% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>
+    {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+    {% if showAllergens and item.allergens.length %}<p class="allergens"><span class="sr-only">{{ t.menu.allergensLabel }}: </span>{% for allergen in item.allergens %}<abbr title="{{ allergen.name }}">{{ allergen.code }}</abbr>{% if not loop.last %} {% endif %}{% endfor %}{% if item.allergenNote %} ({{ item.allergenNote }}){% endif %}</p>{% endif %}
   </li>
   {% endfor %}
 </ul>
 {% endif %}
+{% for sub in section.sections %}
+<h4 class="sub">{{ sub.title }}</h4>
+{{ dishes(sub, t, showAllergens) }}
+{% endfor %}
 {% endmacro %}
 
-{# One menu section with its items and (in the print menu) its subsections. Used by the web page and the print page. #}
-{% macro menuSection(section, level, t) %}
-<section class="menu-section" aria-labelledby="menu-{{ section.id }}">
-  <h{{ level }} id="menu-{{ section.id }}" class="menu-section-title">{{ section.title }}</h{{ level }}>
-  {% if section.note %}
-  <p class="menu-section-note">{{ section.note }}</p>
-  {% endif %}
-  {% if section.items.length %}
-  <ul class="menu-items">
-    {% for item in section.items %}
-    <li class="menu-item">
-      <p class="menu-item-head">
-        <span class="menu-item-name">{{ item.name }}{% if item.note %} <span class="menu-item-note">({{ item.note }})</span>{% endif %}</span>
-        <span class="menu-item-prices">
-          {% for price in item.prices %}
-          <span class="menu-item-price">{% if price.label %}<span class="menu-item-price-label">{{ price.label }}</span> {% endif %}<data value="{{ price.amount }}">{{ price.text }}</data></span>
-          {% endfor %}
-        </span>
-      </p>
-      {% if item.description %}
-      <p class="menu-item-description">{{ item.description }}</p>
-      {% endif %}
-      {% if item.allergens.length %}
-      <p class="menu-item-allergens"><span class="menu-item-allergens-label">{{ t.menu.allergensLabel }}: </span>{% for allergen in item.allergens %}<abbr title="{{ allergen.name }}">{{ allergen.code }}</abbr>{% if not loop.last %}, {% endif %}{% endfor %}{% if item.allergenNote %} ({{ item.allergenNote }}){% endif %}</p>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  {% for subsection in section.sections %}
-  {{ menuSection(subsection, level + 1, t) }}
+{# One part of a tab as a fold-out list. #}
+{% macro part(section, t, open, sectionNote, showAllergens) %}
+<details{% if open %} open{% endif %}><summary>{{ section.title }}</summary>
+  {% if sectionNote %}<p class="lunch">{{ sectionNote }}</p>{% endif %}
+  {% if section.note %}<p class="note">{{ section.note }}</p>{% endif %}
+  {{ dishes(section, t, showAllergens) }}
+  {% if section.footnote %}<p class="note">{{ section.footnote }}</p>{% endif %}
+</details>
+{% endmacro %}
+
+{# The tabbed menu: used on the front page (a selection) and on the menu page (everything). #}
+{% macro menuTabs(tabs, t, p, layout, full) %}
+<div class="drawings">
+  {% for tab in tabs %}
+  <div{% if not loop.first %} hidden{% endif %}>{{ sketch(tab.drawing, "drawing-tab-" + loop.index, "guest", layout.drawings, p.drawingsBase) }}</div>
   {% endfor %}
-  {% if section.footnote %}
-  <p class="menu-section-footnote">{{ section.footnote }}</p>
-  {% endif %}
-</section>
+</div>
 {% endmacro %}
 
-{% macro allergenLegend(allergens, title, level) %}
-<section class="allergen-legend" aria-labelledby="allergen-legend">
-  <h{{ level }} id="allergen-legend">{{ title }}</h{{ level }}>
-  <dl>
-    {% for allergen in allergens %}
-    <div><dt>{{ allergen.code }}</dt><dd>{{ allergen.name }}</dd></div>
+{% macro menuPanels(tabs, t, p, layout, full) %}
+<div class="selection">
+  <div class="tabrow rail">
+    <div class="strip" role="tablist" aria-label="{{ t.menu.tabsLabel }}">
+      {% for tab in tabs %}
+      <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" id="tab-{{ tab.key }}" tabindex="{{ '0' if loop.first else '-1' }}" aria-controls="panel-{{ tab.key }}"><span>{{ tab.title or t.menu.groups[tab.key] }}{{ ring() }}</span></button>
+      {% endfor %}
+    </div>
+    <button type="button" class="step left" aria-label="{{ t.menu.previous }}" data-turn="-1">{{ arrow("left") }}</button>
+    <button type="button" class="step right" aria-label="{{ t.menu.next }}" data-turn="1">{{ arrow("right") }}</button>
+  </div>
+  {% for tab in tabs %}
+  <div id="panel-{{ tab.key }}" role="tabpanel" tabindex="0" aria-labelledby="tab-{{ tab.key }}"{% if not loop.first %} hidden{% endif %}>
+    {% if tab.note %}<p class="lunch">{{ t.menu[tab.note] }}</p>{% endif %}
+    {% if tab.single %}
+    {% if tab.single.note %}<p class="note">{{ tab.single.note }}</p>{% endif %}
+    {{ dishes(tab.single, t, full) }}
+    {% for footnote in tab.footnotes %}<p class="note after">{{ footnote }}</p>{% endfor %}
+    {% else %}
+    {% for section in tab.parts %}
+    {% set noteKey = layout.sectionNotes[section.id] if full else null %}
+    {{ part(section, t, loop.first, t.menu[noteKey] if noteKey else null, full) }}
     {% endfor %}
-  </dl>
-</section>
+    {% for footnote in tab.footnotes %}<p class="note after">{{ footnote }}</p>{% endfor %}
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
 {% endmacro %}

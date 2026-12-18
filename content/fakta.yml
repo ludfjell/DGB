@@ -75,9 +75,17 @@ openingHours:
 #     note: { no: "God jul!", en: "Merry Christmas!" }
 exceptions: []
 
+# Ubekreftede perioder. true = i januar og februar, i påskeuka (palmesøndag til 2. påskedag), 1. og 17. mai,
+# på Kristi himmelfartsdag, i pinsen (pinseaften til 2. pinsedag) og fra julaften til nyttårsaften viser nettsiden
+# «Ring for dagens tider» i stedet for de faste tidene. Avvik over går alltid foran. false = vis alltid de faste tidene.
+callAheadOnHolidays: true
+
 # Bilder (filer i content/media/). Alt-tekstene ligger i tekstfilene under images.
 images:
   hero: "media/hero-fasade.jpg"
+  house: "media/hus-kveld.jpg" # forsiden, historiesiden og delingsbildet (og:image)
+  lights: "media/lys-markise.jpg"
+  atelier: "media/atelier-tegnebord.jpg"
   map: "media/kart-drobak-1890.jpg"
   interior1: "media/interior-peisestue.jpg"
   interior2: "media/interior-spisestue.jpg"

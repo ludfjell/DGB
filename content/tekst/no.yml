@@ -7,13 +7,16 @@
 languageName: "Norsk" # vises i språkvelgeren
 
 meta:
-  title: "{name} | Restaurant i Drøbak"
-  description: "Restaurant ved torget i Drøbak. Vi tilbyr bordservering både inne og ute, i tillegg til take away."
+  title: "{name} · Nabolagsrestaurant i Drøbak"
+  description: "Nabolagsrestaurant ved torget i Drøbak. Burgere, kremet fiskesuppe, pasta og smørbrød i et rødt trehus fra 1700-tallet. Havnebakken 1."
 
 nav:
-  label: "Hovednavigasjon"
+  label: "Hovedmeny"
   skipLink: "Hopp til innhold"
   languageLabel: "Språk"
+  home: "dgb, forside" # lenken på logoen
+  hours: "Åpningstider"
+  book: "Bestill bord"
 
 # Seksjonene på forsiden. slug = ankeret i adressen (#meny), nav = lenketekst i menyen øverst.
 sections:
@@ -21,37 +24,48 @@ sections:
     slug: "meny"
     nav: "Meny"
     title: "Meny"
-  history:
-    slug: "historie"
-    nav: "Historie"
-    title: "Historie"
-  takeaway:
-    slug: "take-away"
-    nav: "Take away"
-    title: "Vi tilbyr take away!"
-  faq:
-    slug: "sporsmal-og-svar"
-    nav: "Spørsmål og svar"
-    title: "Spørsmål og svar"
-  contact:
-    slug: "kontakt"
-    nav: "Kontakt"
-    title: "Kontakt"
-
-intro:
-  text: "Restaurant ved torget i Drøbak. Vi tilbyr bordservering både inne og ute, i tillegg til take away."
 
 hero:
   title: "Nabolagsrestaurant"
   emphasis: "i hjertet av Drøbak."
 
+# Dagens åpningstid. Klokkeslettet settes inn etter «open».
 today:
-  label: "I dag"
-  book: "Bestill bord"
+  seeHours: "Se åpningstider"
+  open: "Åpent i dag"
+  closed: "Stengt i dag"
+  call: "Ring for dagens tider"
+  varies: "Åpningstidene kan variere. Ring oss for å sjekke dagens tider."
 
-menuTabs:
-  label: "Menykategorier"
-  allergens: "Allergener og hele menyen"
+hours:
+  title: "Åpningstider"
+  weekCaption: "Vanlige åpningstider"
+  exceptionsTitle: "Avvikende åpningstider"
+  closed: "Stengt"
+  timeSeparator: "." # 12.00–19.00
+
+booking:
+  title: "Bord til"
+  emphasis: "dere?"
+  text: "Ring oss for å bestille bord."
+  call: "Ring" # skjermlesertekst foran telefonnummeret
+  takeawayLead: "Mat med hjem?"
+  takeawayText: "Ring samme nummer i åpningstiden."
+  reserved: "Reservert" # på bordkortet i tegningen
+
+dialog:
+  close: "Lukk"
+
+photos:
+  label: "Bilder fra dgb"
+  zoom: "Forstørr bilde" # «Forstørr bilde 2 – <alt-tekst>»
+
+# Utdraget om huset på forsiden
+house:
+  label: "Om huset"
+  lead: "Huset vårt har stått ved torget i Drøbak siden 1700-tallet. Her har det vært både stall, bryggerhus, klesbutikk og bakeri."
+  text: "I 1989 kjøpte kunstneren Jan Kåre Øien huset og pusset det opp. Det ble atelier i andre etasje og servering i første. Her nede driver familien vår dgb."
+  link: "Les husets historie"
 
 menu:
   # intro og greeting brukes på forsiden av PDF-menyen
@@ -60,44 +74,55 @@ menu:
   allergensLabel: "Allergener"
   legendTitle: "Allergener"
   price: "{amount} kr" # {amount} = prisen
-  teaser: "Se hva vi serverer – menyen med priser og allergener ligger på en egen side." # på forsiden
-  teaserLink: "Se menyen"
+  tabsLabel: "Velg meny"
+  previous: "Forrige kategori"
+  next: "Neste kategori"
+  fullMenuLink: "Se hele menyen"
+  allDay: "Serveres hele dagen"
+  # Fanene i menyen. Hvilke menydeler som ligger under hver fane, står i src/_data/webLayout.js.
+  groups:
+    mains: "Hovedretter"
+    lunch: "Lunsjretter"
+    kids: "Barnemeny"
+    dessert: "Dessert"
+    kitchen: "Fra kjøkkenet"
+    drinks: "Drikke"
+    wine: "Vin"
+    bar: "Baren"
 
 # Menysiden (/meny/)
 menuPage:
   title: "Meny – {name}"
-  description: "Menyen til {name} ved torget i Drøbak, med priser og allergener."
-  pdfText: "Her ser du maten vår. Vil du se absolutt alt vi serverer, også drikke, finner du hele menyen i PDF-en."
-  pdfButton: "Hele menyen (PDF)"
+  description: "Hele menyen til {name} ved torget i Drøbak, med mat, drikke, priser og allergener."
+  heading:
+    first: "Hele"
+    second: "menyen"
+  pdfButton: "Åpne menyen (PDF)"
 
-history:
-  lead: "Vi holder til i et av de eldste byggene i Drøbak. Oppført i perioden 1735—1760 av Cristen Carlsen."
-  text: "Restaurant rett ved torget i Drøbak sentrum. Bygget har tidligere huset staller, bryggerhus, vaktmesterbolig, klesbutikk og bakeri. I 1989 kjøpte og pusset kunstneren Jan Kåre Øien opp bygget. Etter renoveringen har det vært drevet servering i første etasje og atelier i andre etasje."
-
-takeaway:
-  text: "Nå tilbyr vi også maten vår som take away. Det er kun mulig å bestille mat i åpningstidene våre. Du kan velge mellom både burgere, supper, salater og smørbrød."
-  phoneLabel: "Tlf:"
-
-faq:
-  - question: "Kan jeg bestille bord?"
-    answer: "Ja, bord bestilles kun på telefon: {phone}."
-  - question: "Hvordan bestiller jeg take away?"
-    answer: "Ring oss på {phone}. Det er kun mulig å bestille mat i åpningstidene våre."
-  - question: "Hvor finner jeg allergenene?"
-    answer: "Allergenene står som koder ved hver rett i menyen, og kodene er forklart under menyen."
-  - question: "Hvor kan jeg parkere?"
-    answer: "[PLACEHOLDER: parkering]"
-  - question: "Tar dere imot grupper?"
-    answer: "[PLACEHOLDER: grupper og selskap]"
+# Historiesiden (/historie/)
+historyPage:
+  slug: "historie"
+  nav: "Historie"
+  title: "Historie – {name}"
+  description: "Huset i Havnebakken 1 ble bygget mellom 1735 og 1760 og er et av de eldste i Drøbak. Les om stallen, bakeriet og atelieret i andre etasje."
+  house:
+    title: "Det lille"
+    emphasis: "røde huset."
+    lead: "Mellom 1735 og 1760 lot Cristen Carlsen bygge huset i Havnebakken 1. I dag er det et av de eldste husene i Drøbak."
+    text: "Gjennom årene har det vært både stall, bryggerhus og vaktmesterbolig her. Folk i byen har også gått hit for å kjøpe klær og nybakt brød."
+    link: "Atelieret i andre etasje"
+  atelier:
+    slug: "atelier"
+    title: "Atelieret"
+    emphasis: "i andre etasje."
+    lead: "I 1989 kjøpte kunstneren Jan Kåre Øien det røde huset ved torget. Han pusset det opp og innredet atelier i andre etasje, med tegnebordet ved vinduet."
+    text: "Nede i første etasje ble det plass til servering. Det er her familien vår driver dgb i dag."
+    link: "Se hele menyen"
 
 contact:
   addressLabel: "Adresse"
   phoneLabel: "Ring oss"
   emailLabel: "E-post"
-  mapLink: "Vis på kart"
-  hoursTitle: "Åpningstider"
-  exceptionsTitle: "Avvikende åpningstider"
-  closed: "Stengt"
 
 # Ukedager slik de skrives midt i en setning.
 days:
@@ -128,6 +153,9 @@ social:
 # Alt-tekster til bildene i fakta.yml. Tom tekst = dekorativt bilde.
 images:
   hero: "Det røde trehuset med grønn markise og lysslynger over uteserveringen, der gjester sitter til bords en kveld."
+  house: "Det røde trehuset med lys over uteserveringen ved torget i Drøbak"
+  lights: "Varme lys under markisen i Havnebakken"
+  atelier: "Tegnebordet ved vinduet i atelieret"
   map: "Kart over Drøbak sentrum fra 1890."
   interior1: "Peisestue med tømmervegger, hvit peis, fargerike puter, saueskinn og kunst på veggene."
   interior2: "Spisestue med tømmervegger, trebord, hengelamper, saueskinn og et piano under vinduet."

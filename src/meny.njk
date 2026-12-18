@@ -6,16 +6,22 @@ pagination:
 permalink: "{{ p.permalink }}"
 layout: base.njk
 ---
-{% from "macros.njk" import menuSection, allergenLegend %}
+{% from "macros.njk" import arrow, menuTabs, menuPanels %}
 {% set t = p.t %}
-<div class="menu-page">
-  <h1>{{ t.sections.menu.title }}</h1>
-  {% for section in p.menu.web %}
-  {{ menuSection(section, 2, t) }}
-  {% endfor %}
-  {{ allergenLegend(p.menu.allergens, t.menu.legendTitle, 2) }}
-  <div class="menu-pdf">
-    <p>{{ t.menuPage.pdfText }}</p>
-    <p><a class="button" href="{{ p.pdf.href }}" type="application/pdf">{{ t.menuPage.pdfButton }}</a></p>
+{% set tabs = p.menu.web | menuTabs(webLayout.fullMenu, true) %}
+<section class="menu full" aria-labelledby="menu-title">
+  <div class="intro">
+    <h1 id="menu-title">{{ t.menuPage.heading.first }} <br>{{ t.menuPage.heading.second }}</h1>
+    {{ menuTabs(tabs, t, p, webLayout, true) }}
+    <div class="links"><a href="{{ p.pdf.href }}" type="application/pdf" target="_blank" rel="noopener noreferrer">{{ t.menuPage.pdfButton }}{{ arrow("ne") }}</a></div>
   </div>
-</div>
+  {{ menuPanels(tabs, t, p, webLayout, true) }}
+  <details class="legend">
+    <summary>{{ t.menu.legendTitle }}</summary>
+    <dl>
+      {% for allergen in p.menu.allergens %}
+      <div><dt>{{ allergen.code }}</dt><dd>{{ allergen.name }}</dd></div>
+      {% endfor %}
+    </dl>
+  </details>
+</section>

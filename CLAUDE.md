@@ -1,6 +1,6 @@
 # CLAUDE.md – DGB – Mat & Vinstue
 
-Static, multilingual site (front page + menu page per language) for the restaurant DGB – Mat & Vinstue (also known as Det gamle bageri) in Drøbak. Eleventy 3, Nunjucks, plain CSS, GitHub Pages via GitHub Actions. README.md explains the system and the launch checklist.
+Static, multilingual site (front page, menu page and history page per language) for the restaurant DGB – Mat & Vinstue (also known as Det gamle bageri) in Drøbak. Eleventy 3, Nunjucks, plain CSS, GitHub Pages via GitHub Actions. README.md explains the system and the launch checklist.
 
 ## Rules
 
@@ -26,13 +26,14 @@ Missing translations fall back to English, then Norwegian, and are listed as war
 ## Structure
 
 - `content/` – fakta.yml, meny.yml, tekst/no.yml, tekst/en.yml, media/ (images, downloaded from the old Squarespace site)
-- `lib/` – `content.js` (YAML loading), `validate.js` (all checks; errors stop the build), `i18n.js` (fallback, `{phone}`-style tokens), `menu.js`, `hours.js`, `images.js` (eleventy-img), `jsonld.js` (Restaurant + FAQPage on the front page, Menu on the menu page), `llms.js`, `site.js` (builds the page objects – front page and menu page per language – for the templates)
-- `src/` – `base.njk` layout, `macros.njk` (menu section, allergen legend), `index.njk` (front page per language), `meny.njk` (menu page per language, at the menu section's slug: /meny/, /en/menu/), `print.njk` (print menu → PDF), `redirect.njk`, `sitemap.njk`, `robots.njk`, `llms.njk`, `assets/` (CSS, the language-switch script)
+- `lib/` – `content.js` (YAML loading), `validate.js` (all checks; errors stop the build), `i18n.js` (fallback, `{phone}`-style tokens), `menu.js`, `hours.js`, `images.js` (eleventy-img), `jsonld.js` (Restaurant on the front page, Menu on the menu page), `llms.js`, `site.js` (builds the page objects – front page, menu page and history page per language – for the templates), `webmenu.js` (groups menu sections into the tabs from `src/_data/webLayout.js`)
+- `src/` – `base.njk` layout (header, footer, the dialog for booking/opening hours/photos), `macros.njk` (menu tabs, dishes, drawings), `index.njk` (front page per language), `meny.njk` (menu page per language, at the menu section's slug: /meny/, /en/menu/), `historie.njk` (history page at `historyPage.slug`: /historie/, /en/history/), `manifest.njk`, `print.njk` (print menu → PDF), `redirect.njk`, `sitemap.njk`, `robots.njk`, `llms.njk`, `assets/` (CSS, `site.js` – dialog, today's hours, menu tabs, photo strip – and the language-switch script), `static/` (favicons, copied to the site root)
 - `scripts/validate.js`, `scripts/pdf.js` (Puppeteer; serves `_site` under the path prefix and prints `/print/<lang>/` to `/pdf/<pdfFilename>.pdf`; stops if a sheet's content does not fit on A4)
 - `src/_data/printLayout.js` – which menu sections go on which A4 sheet of the PDF (design only); `lib/print.js` turns it into sheets. Sections not placed there land on an extra sheet.
-- Fonts: website – Alegreya Sans (stand-in for Angie Sans from Adobe Fonts) and DM Mono; print menu – Fraunces and Archivo. All self-hosted from `@fontsource` via `src/assets/fonts.css`.
-- `src/_data/webLayout.js` – front-page design choices (which photo goes with which menu section). `src/assets/menu.js` – the tabbed menu that slides sideways. `src/assets/img/` – the drawings (SVG, traced from the Figma sketches).
+- Fonts: website – Newsreader (headings, serif), Bricolage Grotesque (navigation, menu), Schibsted Grotesk (body text) and DM Mono; print menu – Fraunces and Archivo. All self-hosted from `@fontsource` via `src/assets/fonts.css`. The accent colour is `--aksent` at the top of `src/assets/style.css`.
+- `src/_data/webLayout.js` – website design choices: which menu sections go under which tab (front page: a selection; menu page: everything with `web: true`, unplaced sections get their own tab), the photo strip, and which family drawing goes where. Tab names are in `menu.groups` in the language files. `src/assets/img/tegninger/` – the family drawings (coloured with the accent by an SVG filter).
 - `site.config.js` – `siteUrl` (the single setting for domain + path prefix), time zone, exception window, old-URL redirects
+- Today's opening hours: the build writes the next 60 days into each page (`#hours-data`), and `src/assets/site.js` shows today's line. With `callAheadOnHolidays: true` in fakta.yml, holidays and January–February say «Ring for dagens tider» unless an exception says otherwise.
 - `.github/workflows/deploy.yml` – push to main, nightly cron, manual: install → validate → build → PDFs → deploy
 
 ## Commands

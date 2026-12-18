@@ -2,13 +2,14 @@ import config from "./site.config.js";
 import { loadContent } from "./lib/content.js";
 import { allergenLines, printSheets } from "./lib/print.js";
 import { buildSite } from "./lib/site.js";
+import { menuTabs } from "./lib/webmenu.js";
 import { formatReport, validate } from "./lib/validate.js";
 
 const OUTPUT = "_site";
 
 export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./content/");
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "content/media/favicon.png": "favicon.png" });
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   for (const file of ["fraunces-latin-opsz-normal", "fraunces-latin-opsz-italic"]) {
     eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource-variable/fraunces/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
   }
@@ -16,13 +17,21 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/archivo/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
   }
 
-  // Web fonts: Alegreya Sans (stand-in for Angie Sans until an Adobe Fonts kit is set up) and DM Mono.
-  for (const file of ["alegreya-sans-latin-400-normal", "alegreya-sans-latin-400-italic", "alegreya-sans-latin-500-normal", "alegreya-sans-latin-500-italic"]) {
-    eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/alegreya-sans/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
+  // Web fonts (the design from 18 December 2026): Newsreader, Bricolage Grotesque, Schibsted Grotesk and DM Mono.
+  for (const [pkg, file] of [
+    ["@fontsource-variable/newsreader", "newsreader-latin-standard-normal"],
+    ["@fontsource-variable/newsreader", "newsreader-latin-standard-italic"],
+    ["@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-standard-normal"],
+    ["@fontsource-variable/schibsted-grotesk", "schibsted-grotesk-latin-wght-normal"],
+    ["@fontsource/dm-mono", "dm-mono-latin-400-normal"],
+  ]) {
+    eleventyConfig.addPassthroughCopy({ [`node_modules/${pkg}/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
   }
-  for (const file of ["dm-mono-latin-400-normal", "dm-mono-latin-500-normal"]) {
-    eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/dm-mono/files/${file}.woff2`]: `assets/fonts/${file}.woff2` });
-  }
+  // Icons for browsers and home screens (favicon.ico, favicon.svg, apple-touch-icon.png, icon-512.png) at the site root.
+  eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+
+  // Website menu tabs (src/_data/webLayout.js)
+  eleventyConfig.addFilter("menuTabs", (sections, groups, complete = false) => menuTabs(sections, groups, { complete }));
 
   // Print menu (src/print.njk)
   eleventyConfig.addFilter("printSheets", printSheets);

@@ -294,7 +294,7 @@ sections:
 
   - id: snacks
     title: { no: "Snacks", en: "Snacks" }
-    web: false # bare i PDF-menyen
+    web: true
     items:
       - id: oliven
         name: { no: "Oliven", en: "Olives" }
@@ -314,7 +314,7 @@ sections:
   # ---------------------------------------------------------------- DRIKKE (bare i PDF-menyen)
   - id: ol
     title: { no: "Øl", en: "Beer" }
-    web: false
+    web: true
     items:
       - id: hansa-fatol-04
         name: { no: "Hansa fatøl 0.4", en: "Hansa draught 0.4" }
@@ -335,7 +335,7 @@ sections:
 
   - id: flaske-ol
     title: { no: "Flaskeøl", en: "Bottled beer" }
-    web: false
+    web: true
     items:
       - id: heineken
         name: { no: "Heineken 0,33", en: "Heineken 0.33" }
@@ -351,7 +351,7 @@ sections:
 
   - id: cider-og-annet
     title: { no: "Cider & annet", en: "Cider & more" }
-    web: false
+    web: true
     items:
       - id: bulmers
         name: { no: "Bulmers 0.5", en: "Bulmers 0.5" }
@@ -370,7 +370,7 @@ sections:
 
   - id: alkoholfritt
     title: { no: "Alkoholfritt", en: "Non-alcoholic" }
-    web: false
+    web: true
     items:
       - id: sagene-kjorepils
         name: { no: "Sagene Kjørepils", en: "Sagene Kjørepils" }
@@ -405,7 +405,7 @@ sections:
 
   - id: mineralvann
     title: { no: "Mineralvann", en: "Soft drinks" }
-    web: false
+    web: true
     items:
       - id: coca-cola
         name: { no: "Coca-Cola", en: "Coca-Cola" }
@@ -429,7 +429,7 @@ sections:
   - id: vin
     title: { no: "Vin", en: "Wine" }
     footnote: { no: "Alle våre viner inneholder sulfitter.", en: "All our wines contain sulphites." }
-    web: false
+    web: true
     sections:
       - id: musserende-vin
         title: { no: "Musserende vin", en: "Sparkling wine" }
@@ -510,7 +510,7 @@ sections:
 
   - id: drinker
     title: { no: "Drinker", en: "Cocktails" }
-    web: false
+    web: true
     items:
       - id: gin-tonic
         name: { no: "Gin Tonic", en: "Gin Tonic" }
@@ -547,7 +547,7 @@ sections:
 
   - id: varme-drinker
     title: { no: "Varme drinker", en: "Hot drinks" }
-    web: false
+    web: true
     items:
       - id: baileys-coffee
         name: { no: "Baileys Coffee", en: "Baileys Coffee" }
@@ -568,7 +568,7 @@ sections:
 
   - id: sprit-og-likor
     title: { no: "Sprit og likør", en: "Spirits and liqueurs" }
-    web: false
+    web: true
     sections:
       - id: cognac
         title: { no: "Cognac", en: "Cognac" }

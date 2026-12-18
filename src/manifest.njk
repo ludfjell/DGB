@@ -1,0 +1,16 @@
+---
+permalink: /site.webmanifest
+eleventyExcludeFromCollections: true
+---
+{
+  "name": {{ site.name | dump | safe }},
+  "short_name": "dgb",
+  "start_url": {{ site.homeUrl | dump | safe }},
+  "display": "browser",
+  "background_color": "#faf6eb",
+  "theme_color": "#faf6eb",
+  "icons": [
+    { "src": {{ site.assets.icon512 | dump | safe }}, "sizes": "512x512", "type": "image/png" },
+    { "src": {{ site.assets.appleTouchIcon | dump | safe }}, "sizes": "180x180", "type": "image/png" }
+  ]
+}

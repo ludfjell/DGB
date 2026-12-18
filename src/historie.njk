@@ -1,0 +1,31 @@
+---
+pagination:
+  data: site.historyPages
+  size: 1
+  alias: p
+permalink: "{{ p.permalink }}"
+layout: base.njk
+---
+{% from "macros.njk" import arrow %}
+{% set t = p.t %}
+{% set h = t.historyPage %}
+<article>
+  <section class="story">
+    <div>
+      <h1>{{ h.house.title }}<br><em>{{ h.house.emphasis }}</em></h1>
+      <p>{{ h.house.lead }}</p>
+      <p>{{ h.house.text }}</p>
+      <a class="text-link" href="#{{ h.atelier.slug }}">{{ h.house.link }} {{ arrow("down") }}</a>
+    </div>
+    <figure>{{ p.images.house | safe }}</figure>
+  </section>
+  <section class="story" id="{{ h.atelier.slug }}">
+    <figure>{{ p.images.atelier | safe }}</figure>
+    <div>
+      <h2>{{ h.atelier.title }}<br><em>{{ h.atelier.emphasis }}</em></h2>
+      <p>{{ h.atelier.lead }}</p>
+      <p>{{ h.atelier.text }}</p>
+      <a class="text-link" href="{{ p.menuPageHref }}">{{ h.atelier.link }} {{ arrow("right") }}</a>
+    </div>
+  </section>
+</article>

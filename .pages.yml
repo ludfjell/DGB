@@ -160,19 +160,23 @@ content:
           - { name: opens, label: "Åpner", component: klokkeslett }
           - { name: closes, label: "Stenger", component: klokkeslett }
           - { name: note, label: "Merknad", component: tekst }
+      - { name: callAheadOnHolidays, label: "Be gjestene ringe i høytider og januar–februar", type: boolean }
       - name: images
         label: "Bilder (alt-tekstene står i tekstfilene)"
         type: object
         fields:
-          - { name: hero, label: "Toppbilde", type: image }
-          - { name: map, label: "Historie: kart", type: image }
-          - { name: interior1, label: "Historie: interiør 1", type: image }
-          - { name: interior2, label: "Historie: interiør 2", type: image }
-          - { name: food1, label: "Take away: mat 1", type: image }
-          - { name: food2, label: "Take away: mat 2", type: image }
-          - { name: food3, label: "Take away: mat 3", type: image }
-          - { name: logo, label: "Logo (PDF-forsiden)", type: image }
-          - { name: tripadvisor, label: "TripAdvisor-logo (PDF-forsiden)", type: image }
+          - { name: hero, label: "Delingsbilde, gammelt toppbilde", type: image }
+          - { name: house, label: "Huset om kvelden", type: image }
+          - { name: lights, label: "Lys under markisen", type: image }
+          - { name: atelier, label: "Atelieret", type: image }
+          - { name: map, label: "Kart", type: image }
+          - { name: interior1, label: "Interiør 1", type: image }
+          - { name: interior2, label: "Interiør 2", type: image }
+          - { name: food1, label: "Mat 1", type: image }
+          - { name: food2, label: "Mat 2", type: image }
+          - { name: food3, label: "Mat 3", type: image }
+          - { name: logo, label: "Logo", type: image }
+          - { name: tripadvisor, label: "TripAdvisor-logo", type: image }
 
   - name: tekst-no
     label: "Tekst – norsk"
@@ -182,7 +186,7 @@ content:
     fields: &tekstfelter
       - { name: languageName, label: "Språkets navn i språkvelgeren", type: string }
       - name: meta
-        label: "Søkemotorer og deling"
+        label: "Søkemotorer og deling (forsiden)"
         type: object
         fields:
           - { name: title, label: "Sidetittel", type: string }
@@ -191,23 +195,71 @@ content:
         label: "Navigasjon"
         type: object
         fields:
-          - { name: label, label: "Navn på hovednavigasjonen (skjermlesere)", type: string }
+          - { name: label, label: "Navn på hovedmenyen (skjermlesere)", type: string }
           - { name: skipLink, label: "«Hopp til innhold»-lenke", type: string }
           - { name: languageLabel, label: "Navn på språkvelgeren (skjermlesere)", type: string }
+          - { name: home, label: "Logolenken (skjermlesere)", type: string }
+          - { name: hours, label: "Åpningstider-knappen", type: string }
+          - { name: book, label: "Bestill bord-knappen", type: string }
       - name: sections
         label: "Seksjoner på forsiden"
         type: object
         fields:
-          - { name: menu, label: "Meny", component: seksjon }
-          - { name: history, label: "Historie", component: seksjon }
-          - { name: takeaway, label: "Take away", component: seksjon }
-          - { name: faq, label: "Spørsmål og svar", component: seksjon }
-          - { name: contact, label: "Kontakt", component: seksjon }
-      - name: intro
-        label: "Intro"
+          - { name: menu, label: "Meny", type: object, fields: [{ name: slug, label: "Adresse (#anker og menysidens adresse)", type: string }, { name: nav, label: "Lenketekst i toppmenyen", type: string }, { name: title, label: "Overskrift", type: string }] }
+      - name: hero
+        label: "Overskrift på forsiden"
         type: object
         fields:
+          - { name: title, label: "Første linje", type: string }
+          - { name: emphasis, label: "Andre linje (kursiv)", type: string }
+      - name: today
+        label: "Dagens åpningstid"
+        type: object
+        fields:
+          - { name: seeHours, label: "Knapp før tidene er lastet", type: string }
+          - { name: open, label: "«Åpent i dag» (klokkeslettet settes inn etter)", type: string }
+          - { name: closed, label: "«Stengt i dag»", type: string }
+          - { name: call, label: "Når tidene ikke er bekreftet", type: string }
+          - { name: varies, label: "Forklaring når tidene ikke er bekreftet", type: text }
+      - name: hours
+        label: "Åpningstider"
+        type: object
+        fields:
+          - { name: title, label: "Overskrift", type: string }
+          - { name: weekCaption, label: "Overskrift på uketabellen", type: string }
+          - { name: exceptionsTitle, label: "Overskrift på avvik", type: string }
+          - { name: closed, label: "«Stengt»", type: string }
+          - { name: timeSeparator, label: "Tegn mellom time og minutt", type: string }
+      - name: booking
+        label: "Bestill bord"
+        type: object
+        fields:
+          - { name: title, label: "Overskrift", type: string }
+          - { name: emphasis, label: "Overskrift, kursiv del", type: string }
+          - { name: text, label: "Tekst", type: string }
+          - { name: call, label: "«Ring» (skjermlesere)", type: string }
+          - { name: takeawayLead, label: "Take away, kursiv", type: string }
+          - { name: takeawayText, label: "Take away, tekst", type: string }
+          - { name: reserved, label: "Teksten på bordkortet", type: string }
+      - name: dialog
+        label: "Dialogvindu"
+        type: object
+        fields:
+          - { name: close, label: "Lukk-knappen (skjermlesere)", type: string }
+      - name: photos
+        label: "Bildestripen"
+        type: object
+        fields:
+          - { name: label, label: "Navn (skjermlesere)", type: string }
+          - { name: zoom, label: "«Forstørr bilde» (skjermlesere)", type: string }
+      - name: house
+        label: "Om huset (forsiden)"
+        type: object
+        fields:
+          - { name: label, label: "Navn (skjermlesere)", type: string }
+          - { name: lead, label: "Ingress", type: text }
           - { name: text, label: "Tekst", type: text }
+          - { name: link, label: "Lenke til historiesiden", type: string }
       - name: menu
         label: "Meny"
         type: object
@@ -217,46 +269,37 @@ content:
           - { name: allergensLabel, label: "Ledetekst for allergener", type: string }
           - { name: legendTitle, label: "Overskrift på allergenlista", type: string }
           - { name: price, label: "Prisformat ({amount} = prisen)", type: string }
-          - { name: teaser, label: "Tekst om menyen på forsiden", type: text }
-          - { name: teaserLink, label: "Lenketekst til menysiden", type: string }
+          - { name: tabsLabel, label: "Navn på fanene (skjermlesere)", type: string }
+          - { name: previous, label: "«Forrige kategori»", type: string }
+          - { name: next, label: "«Neste kategori»", type: string }
+          - { name: fullMenuLink, label: "Lenke til hele menyen", type: string }
+          - { name: allDay, label: "«Serveres hele dagen»", type: string }
+          - { name: groups, label: "Navn på fanene", type: object, fields: [{ name: mains, label: "Hovedretter", type: string }, { name: lunch, label: "Lunsjretter", type: string }, { name: kids, label: "Barnemeny", type: string }, { name: dessert, label: "Dessert", type: string }, { name: kitchen, label: "Fra kjøkkenet", type: string }, { name: drinks, label: "Drikke", type: string }, { name: wine, label: "Vin", type: string }, { name: bar, label: "Baren", type: string }] }
       - name: menuPage
         label: "Menysiden"
         type: object
         fields:
           - { name: title, label: "Sidetittel", type: string }
           - { name: description, label: "Beskrivelse (søkemotorer)", type: text }
-          - { name: pdfText, label: "Tekst over PDF-knappen", type: text }
-          - { name: pdfButton, label: "PDF-knapp", type: string }
-      - name: history
-        label: "Historie"
+          - { name: heading, label: "Overskrift", type: object, fields: [{ name: first, label: "Første linje", type: string }, { name: second, label: "Andre linje", type: string }] }
+          - { name: pdfButton, label: "PDF-lenke", type: string }
+      - name: historyPage
+        label: "Historiesiden"
         type: object
         fields:
-          - { name: lead, label: "Ingress (uthevet)", type: text }
-          - { name: text, label: "Tekst", type: text }
-      - name: takeaway
-        label: "Take away"
-        type: object
-        fields:
-          - { name: text, label: "Tekst", type: text }
-          - { name: phoneLabel, label: "Ledetekst for telefon", type: string }
-      - name: faq
-        label: "Spørsmål og svar"
-        type: object
-        list: { collapsible: true }
-        fields:
-          - { name: question, label: "Spørsmål", type: string }
-          - { name: answer, label: "Svar", type: text }
+          - { name: slug, label: "Adresse", type: string }
+          - { name: nav, label: "Lenketekst i toppmenyen", type: string }
+          - { name: title, label: "Sidetittel", type: string }
+          - { name: description, label: "Beskrivelse (søkemotorer)", type: text }
+          - { name: house, label: "Huset", type: object, fields: [{ name: title, label: "Overskrift", type: string }, { name: emphasis, label: "Overskrift, kursiv", type: string }, { name: lead, label: "Første avsnitt", type: text }, { name: text, label: "Andre avsnitt", type: text }, { name: link, label: "Lenke", type: string }] }
+          - { name: atelier, label: "Atelieret", type: object, fields: [{ name: slug, label: "Anker", type: string }, { name: title, label: "Overskrift", type: string }, { name: emphasis, label: "Overskrift, kursiv", type: string }, { name: lead, label: "Første avsnitt", type: text }, { name: text, label: "Andre avsnitt", type: text }, { name: link, label: "Lenke", type: string }] }
       - name: contact
-        label: "Kontakt"
+        label: "Kontakt (llms.txt)"
         type: object
         fields:
           - { name: addressLabel, label: "Adresse", type: string }
           - { name: phoneLabel, label: "Telefon", type: string }
           - { name: emailLabel, label: "E-post", type: string }
-          - { name: mapLink, label: "Kartlenke", type: string }
-          - { name: hoursTitle, label: "Overskrift: åpningstider", type: string }
-          - { name: exceptionsTitle, label: "Overskrift: avvik", type: string }
-          - { name: closed, label: "«Stengt»", type: string }
       - name: days
         label: "Ukedager (slik de skrives midt i en setning)"
         type: object
@@ -269,11 +312,12 @@ content:
           - { name: saturday, label: "Lørdag", type: string }
           - { name: sunday, label: "Søndag", type: string }
       - name: review
-        label: "Anmeldelse"
+        label: "TripAdvisor"
         type: object
         fields:
-          - { name: title, label: "Overskrift", type: string }
-          - { name: text, label: "Lenketekst", type: string }
+          - { name: title, label: "Overskrift i bunnen", type: string }
+          - { name: text, label: "Lenketekst i bunnen", type: string }
+          - { name: quote, label: "Anmeldelsen på forsiden", type: object, fields: [{ name: title, label: "Tittel", type: string }, { name: text, label: "Tekst", type: text }, { name: author, label: "Navn og dato", type: string }] }
       - name: footer
         label: "Bunntekst"
         type: object
@@ -290,13 +334,16 @@ content:
         label: "Alt-tekster (tom = dekorativt bilde)"
         type: object
         fields:
-          - { name: hero, label: "Toppbilde", type: text }
-          - { name: map, label: "Historie: kart", type: text }
-          - { name: interior1, label: "Historie: interiør 1", type: text }
-          - { name: interior2, label: "Historie: interiør 2", type: text }
-          - { name: food1, label: "Take away: mat 1", type: text }
-          - { name: food2, label: "Take away: mat 2", type: text }
-          - { name: food3, label: "Take away: mat 3", type: text }
+          - { name: hero, label: "Delingsbilde, gammelt toppbilde", type: text }
+          - { name: house, label: "Huset om kvelden", type: text }
+          - { name: lights, label: "Lys under markisen", type: text }
+          - { name: atelier, label: "Atelieret", type: text }
+          - { name: map, label: "Kart", type: text }
+          - { name: interior1, label: "Interiør 1", type: text }
+          - { name: interior2, label: "Interiør 2", type: text }
+          - { name: food1, label: "Mat 1", type: text }
+          - { name: food2, label: "Mat 2", type: text }
+          - { name: food3, label: "Mat 3", type: text }
           - { name: logo, label: "Logo", type: text }
           - { name: tripadvisor, label: "TripAdvisor-logo", type: text }
       - name: print

@@ -7,13 +7,16 @@
 languageName: "English" # shown in the language switcher
 
 meta:
-  title: "{name} | Restaurant in Drøbak"
-  description: "Restaurant by the square in Drøbak. We offer table service indoors and outdoors, as well as take away."
+  title: "{name} · Neighbourhood restaurant in Drøbak"
+  description: "Neighbourhood restaurant by the square in Drøbak. Burgers, creamy fish soup, pasta and open sandwiches in a red wooden house from the 1700s. Havnebakken 1."
 
 nav:
-  label: "Main navigation"
+  label: "Main menu"
   skipLink: "Skip to content"
   languageLabel: "Language"
+  home: "dgb, home" # the link on the logo
+  hours: "Opening hours"
+  book: "Book a table"
 
 # Sections on the front page. slug = the anchor in the address (#menu), nav = link text in the top menu.
 sections:
@@ -21,37 +24,48 @@ sections:
     slug: "menu"
     nav: "Menu"
     title: "Menu"
-  history:
-    slug: "history"
-    nav: "History"
-    title: "History"
-  takeaway:
-    slug: "take-away"
-    nav: "Take away"
-    title: "We offer take away!"
-  faq:
-    slug: "faq"
-    nav: "FAQ"
-    title: "Frequently asked questions"
-  contact:
-    slug: "contact"
-    nav: "Contact"
-    title: "Contact"
-
-intro:
-  text: "Restaurant by the square in Drøbak. We offer table service indoors and outdoors, as well as take away."
 
 hero:
   title: "Neighbourhood restaurant"
   emphasis: "in the heart of Drøbak."
 
+# Today's opening hours. The time is added after "open".
 today:
-  label: "Today"
-  book: "Book a table"
+  seeHours: "See opening hours"
+  open: "Open today"
+  closed: "Closed today"
+  call: "Call for today's hours"
+  varies: "Opening hours may vary. Give us a call to check today's hours."
 
-menuTabs:
-  label: "Menu categories"
-  allergens: "Allergens and the full menu"
+hours:
+  title: "Opening hours"
+  weekCaption: "Regular opening hours"
+  exceptionsTitle: "Special opening hours"
+  closed: "Closed"
+  timeSeparator: ":" # 12:00–19:00
+
+booking:
+  title: "A table for"
+  emphasis: "you?"
+  text: "Call us to book a table."
+  call: "Call" # screen-reader text before the phone number
+  takeawayLead: "Food to take home?"
+  takeawayText: "Call the same number during opening hours."
+  reserved: "Reserved" # on the place card in the drawing
+
+dialog:
+  close: "Close"
+
+photos:
+  label: "Photos from dgb"
+  zoom: "Enlarge photo" # "Enlarge photo 2 – <alt text>"
+
+# The excerpt about the house on the front page
+house:
+  label: "About the house"
+  lead: "Our house has stood by the square in Drøbak since the 1700s. Over the years it has been a stable, a brewhouse, a clothes shop and a bakery."
+  text: "In 1989 the artist Jan Kåre Øien bought the house and restored it. The first floor became his studio and the ground floor a place to eat. Down here, our family runs dgb."
+  link: "Read the story of the house"
 
 menu:
   # intro and greeting are used on the cover of the PDF menu
@@ -60,44 +74,55 @@ menu:
   allergensLabel: "Allergens"
   legendTitle: "Allergens"
   price: "NOK {amount}" # {amount} = the price
-  teaser: "See what we serve – the menu with prices and allergens has its own page." # on the front page
-  teaserLink: "See the menu"
+  tabsLabel: "Choose a menu"
+  previous: "Previous category"
+  next: "Next category"
+  fullMenuLink: "See the full menu"
+  allDay: "Served all day"
+  # The menu tabs. Which menu sections go under each tab is set in src/_data/webLayout.js.
+  groups:
+    mains: "Main courses"
+    lunch: "Lunch"
+    kids: "Children"
+    dessert: "Dessert"
+    kitchen: "From the kitchen"
+    drinks: "Drinks"
+    wine: "Wine"
+    bar: "The bar"
 
 # The menu page (/en/menu/)
 menuPage:
   title: "Menu – {name}"
-  description: "The menu at {name} by the square in Drøbak, with prices and allergens."
-  pdfText: "This is our food menu. To see absolutely everything we serve, drinks included, open the full menu as a PDF."
-  pdfButton: "Full menu (PDF)"
+  description: "The full menu at {name} by the square in Drøbak: food, drinks, prices and allergens."
+  heading:
+    first: "The full"
+    second: "menu"
+  pdfButton: "Open the menu (PDF)"
 
-history:
-  lead: "We are in one of the oldest buildings in Drøbak, built between 1735 and 1760 by Cristen Carlsen."
-  text: "A restaurant right by the square in the centre of Drøbak. Over the years the building has housed stables, a brewhouse, a caretaker's home, a clothes shop and a bakery. In 1989 the artist Jan Kåre Øien bought and restored the building. Since the renovation, food and drink have been served on the ground floor, with an artist's studio on the first floor."
-
-takeaway:
-  text: "You can now also order our food as take away. Food can only be ordered during our opening hours. Choose from burgers, soups, salads and open sandwiches."
-  phoneLabel: "Tel:"
-
-faq:
-  - question: "Can I book a table?"
-    answer: "Yes, table bookings are by phone only: {phone}."
-  - question: "How do I order take away?"
-    answer: "Call us on {phone}. Food can only be ordered during our opening hours."
-  - question: "Where can I find the allergens?"
-    answer: "Allergens are shown as codes next to each dish on the menu, and the codes are explained below the menu."
-  - question: "Where can I park?"
-    answer: "[PLACEHOLDER: parking]"
-  - question: "Do you take groups?"
-    answer: "[PLACEHOLDER: groups and parties]"
+# The history page (/en/history/)
+historyPage:
+  slug: "history"
+  nav: "History"
+  title: "History – {name}"
+  description: "The house at Havnebakken 1 was built between 1735 and 1760 and is one of the oldest in Drøbak. Read about the stable, the bakery and the artist's studio upstairs."
+  house:
+    title: "The little"
+    emphasis: "red house."
+    lead: "Cristen Carlsen had the house at Havnebakken 1 built between 1735 and 1760. Today it is one of the oldest houses in Drøbak."
+    text: "Over the years it has been a stable, a brewhouse and a caretaker's home. People in town have also come here to buy clothes and freshly baked bread."
+    link: "The studio upstairs"
+  atelier:
+    slug: "studio"
+    title: "The studio"
+    emphasis: "upstairs."
+    lead: "In 1989 the artist Jan Kåre Øien bought the red house by the square. He restored it and set up his studio on the first floor, with the drawing table by the window."
+    text: "Downstairs there was room to serve food and drink. This is where our family runs dgb today."
+    link: "See the full menu"
 
 contact:
   addressLabel: "Address"
   phoneLabel: "Call us"
   emailLabel: "Email"
-  mapLink: "Show on map"
-  hoursTitle: "Opening hours"
-  exceptionsTitle: "Special opening hours"
-  closed: "Closed"
 
 # Weekdays as written mid-sentence.
 days:
@@ -128,6 +153,9 @@ social:
 # Alt texts for the images in fakta.yml. Empty text = decorative image.
 images:
   hero: "The red wooden house with a green awning and string lights over the outdoor seating, with guests at the tables in the evening."
+  house: "The red wooden house with lights over the outdoor seating by the square in Drøbak"
+  lights: "Warm lights under the awning in Havnebakken"
+  atelier: "The drawing table by the window in the studio"
   map: "Map of central Drøbak from 1890."
   interior1: "Fireplace room with log walls, a white fireplace, colourful cushions, sheepskins and art on the walls."
   interior2: "Dining room with log walls, wooden tables, pendant lamps, sheepskins and a piano under the window."
